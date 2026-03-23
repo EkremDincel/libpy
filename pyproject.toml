@@ -1,0 +1,63 @@
+[project]
+name = "libpy"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = []
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[tool.ruff.lint]
+select = [
+  "E",
+  "F",
+  "I",
+  "UP",
+  "B",
+  "C4",
+  "SIM",
+  "RET",
+  "RSE",
+  "PIE",
+  "PL",
+  "RUF",
+  "ARG",
+  "DTZ",
+  "S",
+#   "TCH",
+  "PERF",
+  "G",
+  "LOG",
+  "TRY",
+#   "EM", # makes errors use %s formatting instead of f-strings, which is less readable
+#   "ERA", # cathces dead code
+  "ICN",
+  "PTH",
+  "TID",
+  "PGH",
+  "SLF",
+  "ASYNC"
+]
+ignore = [
+  "E501", # ignore line length, as it is handled by the formatter
+  "S101", # allow using assert
+  "TRY003", # very pedantic
+  "RET504", # allow assigning the return value to a variable, as it can improve readability in some cases
+  "ERA001", # do not remove commented out code blocks
+]
+unfixable = ["F401"] # do not auto-fix unused imports, as they may be used for type hints or other purposes
+allowed-confusables = [
+  "ı", "İ", "ş", "Ş", "ğ", "Ğ", "ö", "Ö", "ç", "Ç", "ü", "Ü"
+]
+
+[tool.ruff.lint.pylint]
+max-args = 15 # function args
+max-statements = 50 # statements per function
+
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
